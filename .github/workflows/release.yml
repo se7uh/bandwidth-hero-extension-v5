@@ -105,7 +105,8 @@ jobs:
             --api-key="${{ secrets.AMO_JWT_ISSUER }}" \
             --api-secret="${{ secrets.AMO_JWT_SECRET }}" \
             --channel=unlisted \
-            --artifacts-dir=dist/signed-xpi
+            --artifacts-dir=dist/signed-xpi \
+            --verbose
           mv dist/signed-xpi/*.xpi bandwidth-hero-v${{ steps.version.outputs.version }}.xpi
 
       - name: Upload XPI artifact

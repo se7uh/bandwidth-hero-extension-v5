@@ -4,7 +4,7 @@
 	"firefox:manifest_version": 2,
 	"firefox:browser_specific_settings": {
 		"gecko": {
-			"id": "bandwidth-hero@bandwidth-hero.com",
+			"id": "bandwidth-hero@se7uh.github.io",
 			"strict_min_version": "57.0"
 		},
 		"gecko_android": {
