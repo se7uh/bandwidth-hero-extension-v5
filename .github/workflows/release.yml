@@ -98,10 +98,15 @@ jobs:
           name: bandwidth-hero-firefox-v${{ steps.version.outputs.version }}
           path: bandwidth-hero-firefox-v${{ steps.version.outputs.version }}.zip
 
-      - name: Pack XPI
+      - name: Sign & Pack Firefox XPI
         run: |
-          cd dist/firefox
-          zip -r ../../bandwidth-hero-v${{ steps.version.outputs.version }}.xpi .
+          pnpm exec web-ext sign \
+            --source-dir=dist/firefox \
+            --api-key="${{ secrets.AMO_JWT_ISSUER }}" \
+            --api-secret="${{ secrets.AMO_JWT_SECRET }}" \
+            --channel=unlisted \
+            --artifacts-dir=dist/signed-xpi
+          mv dist/signed-xpi/*.xpi bandwidth-hero-v${{ steps.version.outputs.version }}.xpi
 
       - name: Upload XPI artifact
         uses: actions/upload-artifact@v4

@@ -2,6 +2,15 @@
 	"$schema": "https://json.schemastore.org/chrome-manifest.json",
 	"chromium:manifest_version": 3,
 	"firefox:manifest_version": 2,
+	"firefox:browser_specific_settings": {
+		"gecko": {
+			"id": "bandwidth-hero@bandwidth-hero.com",
+			"strict_min_version": "57.0"
+		},
+		"gecko_android": {
+			"strict_min_version": "120.0"
+		}
+	},
 	"version": "5.1.0",
 	"name": "Bandwidth Hero - Live Image Compression",
 	"short_name": "Bandwidth Hero v5",
